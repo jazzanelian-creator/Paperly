@@ -21,7 +21,7 @@ Status legend:
 | 1.7 | Protected admin panel: add/edit/delete products, images, prices, stock, view orders and order details | `views/admin.html`, `admin.js`, `routes/products.js`, `routes/admin.js`, `requireAdminPage` | ✅ Tested (auto + browser) |
 | 1.8 | Products and orders in a real SQLite database (no hardcoded data) | `database/schema.sql`, `database/db.js` | ✅ Tested (auto) |
 | 1.9 | Responsive: desktop, tablet, mobile | `public/css/style.css` (breakpoints 1000/860/560 px) | ✅ Tested (browser: no horizontal overflow at 390 px and 820 px, mobile menu) |
-| 1.10 | Git repository + complete README.md | `.git`, `README.md`, `.gitignore` | 🟡 Implemented (local repository; GitHub push ⏳) |
+| 1.10 | Git repository + complete README.md | `.git`, `README.md`, `.gitignore`, https://github.com/jazzanelian-creator/Paperly | ✅ Pushed to GitHub (`main`) |
 
 ## Level 2 — Intermediate
 
