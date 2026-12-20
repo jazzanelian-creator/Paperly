@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Kraft Notebook",
+    "category": "notebooks",
+    "description": "A5 notebook with a recycled kraft cardboard cover and 80 plain sheets of off-white paper. Ideal for sketches and travel notes.",
+    "price": 21.50,
+    "stock": 40
+  },
+  {
+    "name": "Pocket Notebook Set",
+    "category": "Notebooks",
+    "description": "Set of three pocket-size notebooks (A6) with ruled, squared and dotted pages. Fits in any jacket pocket.",
+    "price": 27.99,
+    "stock": 25
+  },
+  {
+    "name": "Gel Pen Set",
+    "category": "writing-supplies",
+    "description": "Set of six 0.5 mm gel pens in black, blue, red, green, purple and orange, with smooth and fast-drying ink.",
+    "price": 24.90,
+    "stock": 60
+  },
+  {
+    "name": "Mechanical Pencil",
+    "category": "writing-supplies",
+    "description": "0.5 mm mechanical pencil with a metal grip section, retractable tip and a refill tube of 12 HB leads.",
+    "price": 15,
+    "stock": 75
+  },
+  {
+    "name": "Desk Calendar Planner",
+    "category": "planners",
+    "description": "Stand-up desk calendar with one week per spread, a notes column and a sturdy cardboard base.",
+    "price": 39.99,
+    "stock": 18
+  }
+]

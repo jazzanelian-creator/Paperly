@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Sticky Notes Pack",
+    "category": "writing-supplies",
+    "description": "Pack of four pastel sticky note pads, 100 sheets each, 76 x 76 mm. Removable without leaving marks.",
+    "price": 12.49,
+    "stock": 120
+  },
+  {
+    "name": "A4 Notebook",
+    "category": "notebooks",
+    "description": "This product already exists in the catalog, so it is detected as a duplicate.",
+    "price": 28.99,
+    "stock": 10
+  },
+  {
+    "name": "Watercolour Brush Pen",
+    "category": "art-supplies",
+    "description": "Brush pen with water-based ink. The category does not exist in Paperly.",
+    "price": 18.00,
+    "stock": 15
+  },
+  {
+    "name": "Eraser",
+    "category": "writing-supplies",
+    "description": "Soft white eraser. The price is negative and the stock is not a whole number.",
+    "price": -3.5,
+    "stock": 2.5
+  },
+  {
+    "category": "planners",
+    "description": "This entry has no name.",
+    "price": 30,
+    "stock": 5
+  },
+  {
+    "name": "Sticky Notes Pack",
+    "category": "writing-supplies",
+    "description": "The same name appears twice in this file, so the second entry is a duplicate.",
+    "price": 12.49,
+    "stock": 50
+  },
+  {
+    "name": "Correction Tape",
+    "category": "writing-supplies",
+    "description": "5 mm x 8 m correction tape with a transparent dispenser.",
+    "price": "free",
+    "stock": 40
+  }
+]

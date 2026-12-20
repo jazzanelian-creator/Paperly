@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#f3ede1"/>
+  <ellipse cx="400" cy="690" rx="250" ry="26" fill="#000" opacity="0.08"/>
+
+  <rect x="224" y="142" width="380" height="500" rx="18" fill="#e4dccb"/>
+  <rect x="210" y="130" width="380" height="500" rx="18" fill="#9a8f7a"/>
+  <rect x="210" y="130" width="44" height="500" rx="14" fill="#7a705d"/>
+  <rect x="520" y="130" width="16" height="500" fill="#7a705d" opacity="0.85"/>
+  <rect x="300" y="250" width="220" height="90" rx="8" fill="#fffdf8" opacity="0.92"/>
+       <text x="410" y="308" font-family="Georgia, serif" font-size="44" text-anchor="middle" fill="#1f3d2b">Paperly</text>
+  
+</svg>

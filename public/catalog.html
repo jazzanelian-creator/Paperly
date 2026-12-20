@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop – Paperly</title>
+  <meta name="description" content="Browse all Paperly stationery products: notebooks, writing supplies and planners.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/catalog.js" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="container section-tight">
+      <h1 id="catalog-title">All products</h1>
+      <nav class="category-tabs" id="category-tabs" aria-label="Categories"></nav>
+      <div class="catalog-layout">
+        <form class="filters" id="filter-form" role="search">
+          <h2>Filter</h2>
+          <div class="field">
+            <label for="search">Search by name</label>
+            <input type="search" id="search" name="search" maxlength="100" placeholder="e.g. notebook">
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category"><option value="">All categories</option></select>
+          </div>
+          <div class="field">
+            <span class="label" style="font-weight:600">Price (RON)</span>
+            <div class="price-range">
+              <div><label for="minPrice" class="visually-hidden">Minimum price</label><input type="number" id="minPrice" name="minPrice" min="0" step="0.01" placeholder="Min"></div>
+              <div><label for="maxPrice" class="visually-hidden">Maximum price</label><input type="number" id="maxPrice" name="maxPrice" min="0" step="0.01" placeholder="Max"></div>
+            </div>
+          </div>
+          <button class="btn btn-block" type="submit">Apply filters</button>
+          <button class="btn btn-outline btn-block" type="button" id="reset-filters" style="margin-top:8px">Reset</button>
+        </form>
+        <section aria-live="polite">
+          <div class="catalog-toolbar">
+            <p class="muted" id="result-count" style="margin:0"></p>
+            <div>
+              <label for="sort" class="visually-hidden">Sort by</label>
+              <select id="sort" name="sort" form="filter-form">
+                <option value="name">Sort: Name (A–Z)</option>
+                <option value="newest">Sort: Newest</option>
+                <option value="price_asc">Sort: Price, low to high</option>
+                <option value="price_desc">Sort: Price, high to low</option>
+              </select>
+            </div>
+          </div>
+          <div id="catalog-message"></div>
+          <div class="product-grid" id="product-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>

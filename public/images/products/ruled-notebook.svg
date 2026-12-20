@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#f3ede1"/>
+  <ellipse cx="400" cy="690" rx="250" ry="26" fill="#000" opacity="0.08"/>
+
+  <rect x="224" y="142" width="380" height="500" rx="18" fill="#e4dccb"/>
+  <rect x="210" y="130" width="380" height="500" rx="18" fill="#3e5c7a"/>
+  <rect x="210" y="130" width="44" height="500" rx="14" fill="#2a4058"/>
+  <rect x="520" y="130" width="16" height="500" fill="#2a4058" opacity="0.85"/>
+  <rect x="280" y="200" width="260" height="340" rx="6" fill="#fffdf8"/><line x1="280" y1="230" x2="540" y2="230" stroke="#9fb3c8" stroke-width="3"/><line x1="280" y1="260" x2="540" y2="260" stroke="#9fb3c8" stroke-width="3"/><line x1="280" y1="290" x2="540" y2="290" stroke="#9fb3c8" stroke-width="3"/><line x1="280" y1="320" x2="540" y2="320" stroke="#9fb3c8" stroke-width="3"/><line x1="280" y1="350" x2="540" y2="350" stroke="#9fb3c8" stroke-width="3"/><line x1="280" y1="380" x2="540" y2="380" stroke="#9fb3c8" stroke-width="3"/><line x1="280" y1="410" x2="540" y2="410" stroke="#9fb3c8" stroke-width="3"/><line x1="280" y1="440" x2="540" y2="440" stroke="#9fb3c8" stroke-width="3"/><line x1="280" y1="470" x2="540" y2="470" stroke="#9fb3c8" stroke-width="3"/><line x1="280" y1="500" x2="540" y2="500" stroke="#9fb3c8" stroke-width="3"/><line x1="280" y1="530" x2="540" y2="530" stroke="#9fb3c8" stroke-width="3"/><line x1="320" y1="200" x2="320" y2="540" stroke="#d98c8c" stroke-width="3"/>
+  
+</svg>

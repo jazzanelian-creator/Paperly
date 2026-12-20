@@ -1,0 +1,22 @@
+# Render Blueprint (https://render.com/docs/blueprint-spec).
+# Creates one Docker web service with a persistent disk for the SQLite database.
+# Note: persistent disks require a paid Render instance type (Starter); free instances lose files on restart.
+services:
+  - type: web
+    name: paperly
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /data
+      - key: ADMIN_PASSWORD
+        sync: false   # set in the Render dashboard
+      - key: CUSTOMER_PASSWORD
+        sync: false
+    disk:
+      name: paperly-data
+      mountPath: /data
+      sizeGB: 1

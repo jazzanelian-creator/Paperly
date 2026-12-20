@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paperly – Notebooks, Writing Supplies and Planners</title>
+  <meta name="description" content="Paperly is an online stationery store with notebooks, pens and planners. Prices in RON, VAT included.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/home.js" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1>Good paper makes good ideas.</h1>
+          <p>Notebooks, writing supplies and planners chosen for lectures, projects and everyday plans. All prices in RON, VAT included.</p>
+          <div class="hero-actions">
+            <a class="btn" href="/catalog.html">Shop all products</a>
+            <a class="btn btn-outline" href="/catalog.html?sort=newest">New arrivals</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="/images/products/weekly-planner.svg" alt="Paperly weekly planner" width="800" height="800">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Shop by category</h2>
+        <div class="category-grid" id="category-list"></div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="section-header">
+          <h2>Featured products</h2>
+          <a href="/catalog.html">View all products →</a>
+        </div>
+        <div class="product-grid" id="featured-products"></div>
+      </div>
+    </section>
+
+    <section class="section-tight hidden" id="recent-section">
+      <div class="container">
+        <h2>Recently viewed</h2>
+        <div class="product-grid" id="recent-products"></div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#f3ede1"/>
+  <ellipse cx="400" cy="690" rx="250" ry="26" fill="#000" opacity="0.08"/>
+
+  <rect x="224" y="152" width="380" height="500" rx="22" fill="#e4dccb"/>
+  <rect x="210" y="140" width="380" height="500" rx="22" fill="#1f3d2b"/>
+  <rect x="240" y="170" width="320" height="440" rx="12" fill="#fffdf8"/>
+  <rect x="240" y="170" width="320" height="96" rx="12" fill="#2f5d46"/>
+  <text x="400" y="232" font-family="Georgia, serif" font-size="40" text-anchor="middle" fill="#fffdf8">Daily</text>
+  <text x="268" y="320" font-family="Arial" font-size="16" fill="#8a8170">8:00</text><line x1="330" y1="316" x2="530" y2="316" stroke="#cfc6b4" stroke-width="2"/><text x="268" y="358" font-family="Arial" font-size="16" fill="#8a8170">10:00</text><line x1="330" y1="354" x2="530" y2="354" stroke="#cfc6b4" stroke-width="2"/><text x="268" y="396" font-family="Arial" font-size="16" fill="#8a8170">12:00</text><line x1="330" y1="392" x2="530" y2="392" stroke="#cfc6b4" stroke-width="2"/><text x="268" y="434" font-family="Arial" font-size="16" fill="#8a8170">14:00</text><line x1="330" y1="430" x2="530" y2="430" stroke="#cfc6b4" stroke-width="2"/><text x="268" y="472" font-family="Arial" font-size="16" fill="#8a8170">16:00</text><line x1="330" y1="468" x2="530" y2="468" stroke="#cfc6b4" stroke-width="2"/><text x="268" y="510" font-family="Arial" font-size="16" fill="#8a8170">18:00</text><line x1="330" y1="506" x2="530" y2="506" stroke="#cfc6b4" stroke-width="2"/><text x="268" y="548" font-family="Arial" font-size="16" fill="#8a8170">20:00</text><line x1="330" y1="544" x2="530" y2="544" stroke="#cfc6b4" stroke-width="2"/>
+  <rect x="500" y="634" width="22" height="70" fill="#b5503c"/>
+  <polygon points="500,704 511,690 522,704" fill="#f3ede1"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#f3ede1"/>
+  <ellipse cx="400" cy="690" rx="250" ry="26" fill="#000" opacity="0.08"/>
+
+  <g transform="rotate(-35 400 400)">
+    <rect x="200" y="368" width="380" height="64" fill="#f2c14e"/>
+    <rect x="200" y="368" width="380" height="20" fill="#f7d27a"/>
+    <rect x="200" y="412" width="380" height="20" fill="#d9a32e"/>
+    <polygon points="200,368 120,400 200,432" fill="#e8c9a0"/>
+    <polygon points="146,390 120,400 146,410" fill="#3b3b3b"/>
+    <rect x="580" y="364" width="44" height="72" fill="#b9b9b9"/>
+    <rect x="588" y="364" width="6" height="72" fill="#8f8f8f"/><rect x="606" y="364" width="6" height="72" fill="#8f8f8f"/>
+    <rect x="624" y="366" width="52" height="68" rx="14" fill="#e88a8a"/>
+    <text x="400" y="408" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#5a3d0a">HB</text>
+  </g>
+</svg>

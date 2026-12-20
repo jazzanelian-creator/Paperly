@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#f3ede1"/>
+  <ellipse cx="400" cy="690" rx="250" ry="26" fill="#000" opacity="0.08"/>
+
+  <rect x="224" y="152" width="380" height="500" rx="22" fill="#e4dccb"/>
+  <rect x="210" y="140" width="380" height="500" rx="22" fill="#9a8f7a"/>
+  <rect x="240" y="170" width="320" height="440" rx="12" fill="#fffdf8"/>
+  <rect x="240" y="170" width="320" height="96" rx="12" fill="#7a705d"/>
+  <text x="400" y="232" font-family="Georgia, serif" font-size="40" text-anchor="middle" fill="#fffdf8">Paperly</text>
+  <circle cx="400" cy="390" r="70" fill="none" stroke="#7a705d" stroke-width="8"/><path d="M370 390 l22 22 l42 -48" stroke="#7a705d" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="280" y1="500" x2="520" y2="500" stroke="#cfc6b4" stroke-width="3"/><line x1="280" y1="526" x2="520" y2="526" stroke="#cfc6b4" stroke-width="3"/><line x1="280" y1="552" x2="520" y2="552" stroke="#cfc6b4" stroke-width="3"/>
+  <rect x="500" y="634" width="22" height="70" fill="#b5503c"/>
+  <polygon points="500,704 511,690 522,704" fill="#f3ede1"/>
+</svg>

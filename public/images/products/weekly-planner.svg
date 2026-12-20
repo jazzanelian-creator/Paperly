@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#f3ede1"/>
+  <ellipse cx="400" cy="690" rx="250" ry="26" fill="#000" opacity="0.08"/>
+
+  <rect x="224" y="152" width="380" height="500" rx="22" fill="#e4dccb"/>
+  <rect x="210" y="140" width="380" height="500" rx="22" fill="#8c5a7a"/>
+  <rect x="240" y="170" width="320" height="440" rx="12" fill="#fffdf8"/>
+  <rect x="240" y="170" width="320" height="96" rx="12" fill="#a86f93"/>
+  <text x="400" y="232" font-family="Georgia, serif" font-size="40" text-anchor="middle" fill="#fffdf8">Weekly</text>
+  <rect x="266" y="296" width="268" height="34" rx="5" fill="#ece4d3"/><text x="276" y="319" font-family="Arial" font-size="15" fill="#6d6555">MON</text><rect x="266" y="336" width="268" height="34" rx="5" fill="#f6f1e6"/><text x="276" y="359" font-family="Arial" font-size="15" fill="#6d6555">TUE</text><rect x="266" y="376" width="268" height="34" rx="5" fill="#ece4d3"/><text x="276" y="399" font-family="Arial" font-size="15" fill="#6d6555">WED</text><rect x="266" y="416" width="268" height="34" rx="5" fill="#f6f1e6"/><text x="276" y="439" font-family="Arial" font-size="15" fill="#6d6555">THU</text><rect x="266" y="456" width="268" height="34" rx="5" fill="#ece4d3"/><text x="276" y="479" font-family="Arial" font-size="15" fill="#6d6555">FRI</text><rect x="266" y="496" width="268" height="34" rx="5" fill="#f6f1e6"/><text x="276" y="519" font-family="Arial" font-size="15" fill="#6d6555">SAT</text><rect x="266" y="536" width="268" height="34" rx="5" fill="#ece4d3"/><text x="276" y="559" font-family="Arial" font-size="15" fill="#6d6555">SUN</text>
+  <rect x="500" y="634" width="22" height="70" fill="#b5503c"/>
+  <polygon points="500,704 511,690 522,704" fill="#f3ede1"/>
+</svg>

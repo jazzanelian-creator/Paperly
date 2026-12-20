@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin panel – Paperly</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="container section-tight">
+      <h1>Administration panel</h1>
+      <div class="stats-grid" id="stats"></div>
+
+      <div class="admin-tabs" role="tablist">
+        <button class="active" data-tab="products" role="tab">Products</button>
+        <button data-tab="orders" role="tab">Orders</button>
+        <button data-tab="codes" role="tab">Discount codes</button>
+        <button data-tab="import" role="tab">Import products (JSON)</button>
+      </div>
+      <div id="admin-message"></div>
+
+      <!-- ===== Products ===== -->
+      <section data-panel="products">
+        <div class="section-header">
+          <h2 style="margin:0">Products</h2>
+          <button class="btn" id="new-product">+ Add product</button>
+        </div>
+
+        <form class="panel hidden" id="product-form" novalidate style="margin-bottom:24px">
+          <h3 id="product-form-title">Add product</h3>
+          <div id="product-form-message"></div>
+          <input type="hidden" name="id">
+          <div class="admin-form-grid">
+            <div class="field"><label for="p-name">Name *</label><input id="p-name" name="name" required maxlength="100"></div>
+            <div class="field"><label for="p-category">Category *</label><select id="p-category" name="category_id" required></select></div>
+            <div class="field">
+              <label for="p-price">Price (RON, VAT included) *</label>
+              <input id="p-price" name="price" type="number" min="0.01" step="0.01" required>
+              <p class="field-hint">Lowering the price creates a discount, shown against the lowest price of the previous 30 days.</p>
+            </div>
+            <div class="field"><label for="p-stock">Stock quantity *</label><input id="p-stock" name="stock" type="number" min="0" step="1" required></div>
+            <div class="field full"><label for="p-description">Description *</label><textarea id="p-description" name="description" required maxlength="2000"></textarea></div>
+            <div class="field full">
+              <label for="p-image-file">Product image *</label>
+              <div class="image-picker">
+                <img id="p-image-preview" src="/images/products/default-notebooks.svg" alt="Image preview">
+                <div style="flex:1">
+                  <input type="hidden" name="image" id="p-image">
+                  <input id="p-image-file" type="file" accept="image/png,image/jpeg,image/webp">
+                  <p class="field-hint">PNG, JPEG or WebP, max 2 MB. Without an upload the current image (or the category's default image) is used.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="admin-actions">
+            <button class="btn" type="submit">Save product</button>
+            <button class="btn btn-outline" type="button" id="cancel-product">Cancel</button>
+          </div>
+        </form>
+
+        <div class="panel table-wrap">
+          <table>
+            <thead><tr><th></th><th>Name</th><th>Category</th><th class="num">Price</th><th class="num">Stock</th><th>Actions</th></tr></thead>
+            <tbody id="products-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Orders ===== -->
+      <section data-panel="orders" class="hidden">
+        <div class="section-header">
+          <h2 style="margin:0">Received orders</h2>
+          <div>
+            <label for="order-status-filter" class="visually-hidden">Filter by status</label>
+            <select id="order-status-filter" style="width:auto">
+              <option value="">All statuses</option>
+              <option>New</option><option>Confirmed</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div id="order-details"></div>
+        <div class="panel table-wrap">
+          <table>
+            <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th class="num">Total</th><th>Status</th><th></th></tr></thead>
+            <tbody id="orders-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Discount codes ===== -->
+      <section data-panel="codes" class="hidden">
+        <div class="section-header">
+          <h2 style="margin:0">Discount codes</h2>
+          <button class="btn" id="new-code">+ Add discount code</button>
+        </div>
+        <form class="panel hidden" id="code-form" novalidate style="margin-bottom:24px">
+          <h3 id="code-form-title">Add discount code</h3>
+          <div id="code-form-message"></div>
+          <input type="hidden" name="id">
+          <div class="admin-form-grid">
+            <div class="field"><label for="c-code">Code *</label><input id="c-code" name="code" required maxlength="30" style="text-transform:uppercase"></div>
+            <div class="field">
+              <label for="c-type">Type *</label>
+              <select id="c-type" name="type"><option value="percent">Percentage (%)</option><option value="fixed">Fixed value (RON)</option></select>
+            </div>
+            <div class="field"><label for="c-value" id="c-value-label">Value (%) *</label><input id="c-value" name="value" type="number" min="0.01" step="0.01" required></div>
+            <div class="field">
+              <label for="c-max">Maximum uses</label><input id="c-max" name="max_uses" type="number" min="1" step="1">
+              <p class="field-hint">Leave empty for unlimited use.</p>
+            </div>
+            <div class="field"><label for="c-start">Start date *</label><input id="c-start" name="starts_at" type="date" required></div>
+            <div class="field"><label for="c-end">Expiration date *</label><input id="c-end" name="expires_at" type="date" required></div>
+            <label class="checkbox field full"><input type="checkbox" name="is_active" checked> Active</label>
+          </div>
+          <div class="admin-actions">
+            <button class="btn" type="submit">Save code</button>
+            <button class="btn btn-outline" type="button" id="cancel-code">Cancel</button>
+          </div>
+        </form>
+        <div class="panel table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Discount</th><th>Valid</th><th class="num">Used</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="codes-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Import ===== -->
+      <section data-panel="import" class="hidden">
+        <h2>Import products from a JSON file</h2>
+        <div class="two-column">
+          <div class="panel">
+            <form id="import-form">
+              <div class="field">
+                <label for="import-file">JSON file</label>
+                <input id="import-file" name="file" type="file" accept=".json,application/json" required>
+              </div>
+              <button class="btn" type="submit">Import products</button>
+            </form>
+            <div id="import-result" style="margin-top:20px"></div>
+          </div>
+          <aside class="panel">
+            <h3>File format</h3>
+            <p class="small">An array of products. Required: <code>name</code>, <code>category</code> (slug or name),
+              <code>description</code>, <code>price</code> (RON, max 2 decimals), <code>stock</code> (whole number). Optional: <code>image</code>.</p>
+<pre>[
+  {
+    "name": "Kraft Notebook",
+    "category": "notebooks",
+    "description": "Recycled kraft cover...",
+    "price": 21.50,
+    "stock": 40
+  }
+]</pre>
+            <p class="small">Example files:<br>
+              <a href="/samples/sample-products-import.json" download>sample-products-import.json</a> (valid products)<br>
+              <a href="/samples/sample-products-import-with-errors.json" download>sample-products-import-with-errors.json</a> (shows the validation)</p>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>

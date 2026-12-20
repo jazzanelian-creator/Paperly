@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout – Paperly</title>
+  <meta name="description" content="Complete your Paperly order.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/checkout.js" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="container section-tight">
+      <h1>Checkout</h1>
+      <div id="checkout-message"></div>
+      <div class="two-column" id="checkout-content">
+        <form class="panel" id="checkout-form" novalidate>
+          <h2>Delivery details</h2>
+          <div class="field">
+            <label for="full_name">Full name *</label>
+            <input id="full_name" name="full_name" required minlength="3" maxlength="100" autocomplete="name">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="phone">Phone number *</label>
+              <input id="phone" name="phone" type="tel" required pattern="\+?[0-9 ]{10,18}" autocomplete="tel" placeholder="07xx xxx xxx">
+            </div>
+            <div class="field">
+              <label for="email">Email address *</label>
+              <input id="email" name="email" type="email" required maxlength="254" autocomplete="email">
+            </div>
+          </div>
+          <div class="field">
+            <label for="address">Delivery address *</label>
+            <textarea id="address" name="address" required minlength="10" maxlength="300" autocomplete="street-address"
+                      placeholder="Street, number, building, apartment, city, county, postal code"></textarea>
+          </div>
+          <fieldset class="field" style="border:0;padding:0;margin:0 0 16px">
+            <legend style="font-weight:600;margin-bottom:6px">Delivery method *</legend>
+            <div id="delivery-options"></div>
+          </fieldset>
+          <fieldset class="field" style="border:0;padding:0;margin:0 0 16px">
+            <legend style="font-weight:600;margin-bottom:6px">Payment method *</legend>
+            <div id="payment-options"></div>
+          </fieldset>
+          <p class="small muted">By placing the order you accept the <a href="/terms.html">Terms and Conditions</a> and confirm that you have read the
+            <a href="/privacy.html">Privacy Policy</a> and the <a href="/returns.html">Return Policy</a> (14-day withdrawal right).</p>
+          <button class="btn btn-block" type="submit" id="place-order">Place order (payment on delivery)</button>
+        </form>
+        <aside class="panel sticky-panel">
+          <h2>Order summary</h2>
+          <div id="checkout-summary"><p class="muted">Loading…</p></div>
+          <form class="discount-form" id="discount-form" style="margin-top:16px">
+            <label for="discount_code" class="visually-hidden">Discount code</label>
+            <input id="discount_code" name="discount_code" maxlength="30" placeholder="Discount code">
+            <button class="btn btn-outline" type="submit">Apply</button>
+          </form>
+          <div id="discount-message" class="small" style="margin-top:8px"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>
