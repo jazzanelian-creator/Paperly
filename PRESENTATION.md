@@ -11,7 +11,7 @@
 2. Start the app: `npm start` → http://localhost:3000 (or open the published HTTPS link).
 3. Open **two browser windows**:
    - **Window A** (normal): the shop, logged out, cookie banner visible.
-   - **Window B** (private/incognito): log in as **admin** (`admin@paperly.test` / `Admin123!`) and open http://localhost:3000/admin.
+   - **Window B** (private/incognito): log in as **admin** (`admin@paperly.test`; locally the password is `Admin123!`, on the published site use your private Railway password) and open `/admin`.
 4. Have the file `public/samples/sample-products-import-with-errors.json` ready on the desktop.
 5. Open in **Visual Studio Code** (tabs in this order): `lib/orders.js`, `lib/pricing.js`, `middleware/auth.js`, `lib/products.js`, `lib/importer.js`, `database/schema.sql`, `README.md`.
 6. Run `npm test` once before, so you can say "38 tests pass".

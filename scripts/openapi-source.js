@@ -21,7 +21,7 @@ const doc = {
       + '**Authentication:** call `POST /api/auth/login`; the server sets an HttpOnly cookie `paperly_session` '
       + 'that the browser (and this page, "Try it out") sends automatically. Endpoints marked with a lock need it. '
       + 'Administrator endpoints return `401` when not logged in and `403` for customers.\n\n'
-      + 'Demo accounts: `admin@paperly.test` / `Admin123!` and `customer@paperly.test` / `Customer123!`.',
+      + 'Demo customer account: `customer@paperly.test` / `Customer123!`. Administrator credentials are not published.',
   },
   servers: [{ url: '/', description: 'This server' }],
   tags: [
@@ -188,7 +188,7 @@ const doc = {
     '/api/auth/login': {
       post: {
         tags: ['Auth'], summary: 'Log in',
-        requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['email', 'password'], properties: { email: { type: 'string', example: 'admin@paperly.test' }, password: { type: 'string', example: 'Admin123!' } } } } } },
+        requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['email', 'password'], properties: { email: { type: 'string', example: 'customer@paperly.test' }, password: { type: 'string', example: 'Customer123!' } } } } } },
         responses: { 200: json({ type: 'object', properties: { user: ref('User') } }, 'Logged in, session cookie set'), 401: errorResponse('Incorrect email or password'), 429: errorResponse('Too many failed attempts') },
       },
     },

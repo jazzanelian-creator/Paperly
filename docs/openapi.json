@@ -3,7 +3,7 @@
   "info": {
     "title": "Paperly REST API",
     "version": "1.0.0",
-    "description": "JSON REST API of Paperly, a fictional online stationery store (Electronic Commerce university project).\n\n**Money:** all amounts are integers in *bani* (1 RON = 100 bani), VAT included. Example: `1999` = 19.99 RON.\n\n**Authentication:** call `POST /api/auth/login`; the server sets an HttpOnly cookie `paperly_session` that the browser (and this page, \"Try it out\") sends automatically. Endpoints marked with a lock need it. Administrator endpoints return `401` when not logged in and `403` for customers.\n\nDemo accounts: `admin@paperly.test` / `Admin123!` and `customer@paperly.test` / `Customer123!`."
+    "description": "JSON REST API of Paperly, a fictional online stationery store (Electronic Commerce university project).\n\n**Money:** all amounts are integers in *bani* (1 RON = 100 bani), VAT included. Example: `1999` = 19.99 RON.\n\n**Authentication:** call `POST /api/auth/login`; the server sets an HttpOnly cookie `paperly_session` that the browser (and this page, \"Try it out\") sends automatically. Endpoints marked with a lock need it. Administrator endpoints return `401` when not logged in and `403` for customers.\n\nDemo customer account: `customer@paperly.test` / `Customer123!`. Administrator credentials are not published."
   },
   "servers": [
     {
@@ -673,11 +673,11 @@
                 "properties": {
                   "email": {
                     "type": "string",
-                    "example": "admin@paperly.test"
+                    "example": "customer@paperly.test"
                   },
                   "password": {
                     "type": "string",
-                    "example": "Admin123!"
+                    "example": "Customer123!"
                   }
                 }
               }

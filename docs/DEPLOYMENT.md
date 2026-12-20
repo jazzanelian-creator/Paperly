@@ -15,7 +15,8 @@ On the first start, the server creates the tables and the demo data by itself.
 | `NODE_ENV` | `production` (Secure cookies, trust proxy, HTTPS upgrade) |
 | `DATA_DIR` | `/data` (already set in the Dockerfile) |
 | `PORT` | usually set by the platform; default 3000 |
-| `ADMIN_PASSWORD`, `CUSTOMER_PASSWORD` | optional: the demo passwords used when the database is first created (defaults: `Admin123!`, `Customer123!`) |
+| `ADMIN_PASSWORD` | **required for the public site**: a strong administrator password, set only in the platform dashboard (never in Git). It is used once, when the database is first created on the volume. Without it, the local demo default would be used. |
+| `CUSTOMER_PASSWORD` | optional: password of the demo customer account (default `Customer123!`, which is documented publicly) |
 
 Never commit a real `.env` file. Set the values in the platform's dashboard.
 
@@ -33,7 +34,7 @@ Make the repository public, or add the professor as a collaborator.
 ## Option A — Railway (Docker + volume)
 
 1. Sign in at https://railway.com with GitHub → **New Project** → **Deploy from GitHub repo** → choose `paperly`. Railway detects the `Dockerfile`.
-2. Service → **Variables**: add `NODE_ENV=production`.
+2. Service → **Variables**: add `NODE_ENV=production` and `ADMIN_PASSWORD=<your strong password>` (typed only in Railway, never committed). Do this **before** the volume is attached and the app is redeployed, because the password is only used when the database is first created.
 3. Service → **Settings → Volumes** (or right-click the service → *Attach volume*): mount path **`/data`**.
 4. Service → **Settings → Networking → Generate Domain**. You get `https://<name>.up.railway.app`.
 5. Optionally set the health check path to `/api/health`.

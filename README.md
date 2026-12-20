@@ -106,12 +106,25 @@ npm test             # runs all automated tests (uses a temporary database)
 
 ## 9. Test accounts (fictional)
 
+### 9.1 Published website (Railway)
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Administrator | `admin@paperly.test` | **provided privately to the professor** (not stored in the repository) |
+| Customer | `customer@paperly.test` | `Customer123!` |
+
+The administrator password of the deployed site is set only in Railway's environment variables (`ADMIN_PASSWORD`) and is never committed to Git. It protects the public website, where anyone could otherwise log in to the admin panel. You can also register a new customer account on the *Register* page.
+
+### 9.2 Local installation (demo values)
+
+After `npm install` and `npm run db:init` on your own computer, without a custom `.env`:
+
 | Role | Email | Password |
 | --- | --- | --- |
 | Administrator | `admin@paperly.test` | `Admin123!` |
 | Customer | `customer@paperly.test` | `Customer123!` |
 
-New customer accounts can be created on the *Register* page. Administrator accounts cannot be created through public registration. The demo passwords can be changed with the `ADMIN_PASSWORD` / `CUSTOMER_PASSWORD` environment variables before the database is initialised.
+These local defaults come from `.env.example` / `config.js`. They can be changed with the `ADMIN_PASSWORD` / `CUSTOMER_PASSWORD` environment variables **before** the database is created. Administrator accounts can never be created through public registration.
 
 ## 10. Demonstration data
 
