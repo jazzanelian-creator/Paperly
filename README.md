@@ -3,7 +3,7 @@
 **Student:** Elian Jazzan
 **University:** University of Craiova — Computer Science
 **Course:** Electronic Commerce — laboratory project (individual)
-**Published website:** _to be added after deployment (see [Hosting](#5-hosting-platform))_
+**Published website:** https://paperly-production-22e0ae40.up.railway.app
 **Repository:** https://github.com/jazzanelian-creator/Paperly
 
 ---
@@ -74,7 +74,24 @@ Paperly/
 The application needs a host that runs **Node.js** and keeps a **persistent disk** for the SQLite file (`DATA_DIR`). The repository contains a `Dockerfile` (works on Render, Railway, Fly.io and similar) and a `render.yaml` blueprint. Step-by-step instructions are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 - **Hosting platform:** Railway (Docker deployment from the GitHub repository, with a persistent volume mounted at `/data`)
-- **Public HTTPS URL:** _to be completed after deployment_
+- **Public HTTPS URL:** https://paperly-production-22e0ae40.up.railway.app
+- **API documentation online:** https://paperly-production-22e0ae40.up.railway.app/api-docs
+
+**Deployment verification (20 December 2026):**
+
+| Check | Result |
+| --- | --- |
+| HTTPS | Valid certificate; `http://` is redirected (301) to `https://`; HSTS header present |
+| Health endpoint `/api/health` | `{"status":"ok"}` |
+| Public pages, legal pages, Swagger UI, OpenAPI file | All return 200; unknown pages return 404 |
+| Security headers | Content Security Policy, HSTS, `X-Content-Type-Options`, `X-Frame-Options` |
+| Catalog data | 15 products, 3 categories, discounts and recommendations as in the demo data |
+| Admin protection | `/admin` redirects to login; `/api/admin/*` returns 401 without a session |
+| Administrator password | The public local demo password is **rejected** (401); the private password is set only in Railway |
+| Session cookie | `HttpOnly`, `Secure`, `SameSite=Lax` |
+| Persistent storage | Railway volume mounted at `/data`. A test account registered before a redeploy could still log in after it, and the log did not show "Empty database detected" |
+
+Note: the deployed database contains one extra customer account, `persistence-test@example.test`, created only for the persistence test.
 
 ## 6. Installation
 

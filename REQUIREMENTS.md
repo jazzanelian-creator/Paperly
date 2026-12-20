@@ -4,7 +4,7 @@ Status legend:
 - ✅ **Tested (auto)**: implemented and covered by an automated test that passes (`npm test`, 38/38 passing on 20 Dec 2026).
 - ✅ **Tested (browser)**: implemented and verified by driving the real UI in Chrome (scripted end-to-end run with screenshots at 1366 px, 820 px and 390 px widths).
 - 🟡 **Implemented**: done; not covered by an automated test (checked manually or by reading).
-- ⏳ **Pending**: needs an external action (account/credentials).
+- ✅ **Verified (production)**: checked on the published Railway site (https://paperly-production-22e0ae40.up.railway.app) on 20 Dec 2026.
 
 ## Level 1 — Mandatory
 
@@ -46,7 +46,7 @@ Status legend:
 | 2.9 | Legal pages: Terms, Privacy (GDPR), Cookies, Return (14 days), Contact; fictional company | `terms.html`, `privacy.html`, `cookies.html`, `returns.html`, `contact.html` | ✅ Tested (browser) |
 | 2.10 | Cookie banner with Accept/Reject, preference saved, no optional cookies before consent | `common.js` → `showCookieBanner`, `setConsent`, `rememberViewedProduct` | ✅ Tested (browser: `paperly_recent` only after Accept) |
 | 2.11 | Footer: legal links, contact, ANPC, SOL | `common.js` → `renderFooter` (ANPC, ANPC SAL, SOL → EU consumer redress) | ✅ Tested (browser). Links checked 20 Dec 2026: anpc.ro OK; old SAL URL was 404, replaced with `anpc.ro/sal/`; EU ODR (SOL) closed 20 Jul 2025, so the link points to consumer-redress.ec.europa.eu |
-| 2.12 | Online deployment with HTTPS | `Dockerfile`, `render.yaml`, `docs/DEPLOYMENT.md`, `/api/health` | ⏳ **Pending**: needs a hosting account (see DEPLOYMENT.md) |
+| 2.12 | Online deployment with HTTPS | Railway: https://paperly-production-22e0ae40.up.railway.app (`Dockerfile`, volume at `/data`, `/api/health`) | ✅ Verified (production): HTTPS + HTTP→HTTPS redirect, health check, pages, Swagger, data survives redeploy |
 
 ## Level 3 — Advanced
 
@@ -70,11 +70,25 @@ Status legend:
 | DB initialization script + seed data + reproducible setup | `npm run db:init`, auto-init on first start | ✅ Tested (auto: tests start from an empty folder) |
 | Original images | `scripts/generate-images.js` → `public/images/products/*.svg` | 🟡 Implemented |
 | Automated tests | `tests/` (38 tests) | ✅ 38/38 pass |
-| README with all 17 required items | `README.md` | 🟡 Implemented (hosting URL ⏳ after deployment) |
+| README with all 17 required items | `README.md` (incl. published URL and deployment verification) | 🟡 Implemented |
 | AI usage declaration | `README.md` § 14 | 🟡 Implemented |
 | EXPLANATION.md matching the code | `EXPLANATION.md` | 🟡 Implemented |
 | PRESENTATION.md (5 + 5 min) | `PRESENTATION.md` | 🟡 Implemented |
 | Optional: stationery bundles | — | Not implemented (optional) |
+
+## Production deployment verification (Railway, 20 Dec 2026)
+
+| Check | Result |
+| --- | --- |
+| HTTPS certificate, HTTP→HTTPS redirect (301), HSTS | ✅ |
+| `/api/health` → `{"status":"ok"}` | ✅ |
+| Homepage, catalog, product, cart, checkout, login, register, My orders, 5 legal pages, `/api-docs`, `/api/openapi.json` → 200; unknown page → 404 | ✅ |
+| 15 products, 3 categories, discounts (−20%, −25%, −18%), recommendations, search | ✅ |
+| `/admin` → redirect to login; `/api/admin/orders` → 401 without session | ✅ |
+| No administrator password on the public login page or in the API docs | ✅ |
+| Local demo admin password `Admin123!` rejected (401) on production | ✅ (after the admin password hash was updated from Railway's `ADMIN_PASSWORD` and admin sessions were ended) |
+| Session cookie `HttpOnly`, `Secure`, `SameSite=Lax` | ✅ |
+| Persistence: account registered before a redeploy still logs in after it; no "Empty database detected" in the logs; volume mounted at `/data` | ✅ |
 
 ## Test scenario coverage (section 14 of the brief)
 
