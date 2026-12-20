@@ -4,7 +4,7 @@
 **University:** University of Craiova — Computer Science
 **Course:** Electronic Commerce — laboratory project (individual)
 **Published website:** _to be added after deployment (see [Hosting](#5-hosting-platform))_
-**Repository:** _GitHub link to be added_
+**Repository:** https://github.com/jazzanelian-creator/Paperly
 
 ---
 
@@ -73,7 +73,7 @@ Paperly/
 
 The application needs a host that runs **Node.js** and keeps a **persistent disk** for the SQLite file (`DATA_DIR`). The repository contains a `Dockerfile` (works on Render, Railway, Fly.io and similar) and a `render.yaml` blueprint. Step-by-step instructions are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-- **Hosting platform:** _to be completed after deployment (e.g. Render / Railway)_
+- **Hosting platform:** Railway (Docker deployment from the GitHub repository, with a persistent volume mounted at `/data`)
 - **Public HTTPS URL:** _to be completed after deployment_
 
 ## 6. Installation
@@ -81,7 +81,7 @@ The application needs a host that runs **Node.js** and keeps a **persistent disk
 Requirements: **Node.js 22.13 or newer** (Node 24 LTS recommended) and npm.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/jazzanelian-creator/Paperly.git
 cd Paperly
 npm install
 cp .env.example .env        # Windows PowerShell: Copy-Item .env.example .env

@@ -24,7 +24,7 @@ Never commit a real `.env` file. Set the values in the platform's dashboard.
 ## Step 0 — Push the code to GitHub
 
 ```bash
-git remote add origin https://github.com/<your-username>/paperly.git
+git remote add origin https://github.com/jazzanelian-creator/Paperly.git
 git push -u origin main
 ```
 
